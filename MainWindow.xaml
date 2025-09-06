@@ -1,0 +1,102 @@
+﻿<Window x:Class="TextAnalyzer.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:TextAnalyzer"
+        mc:Ignorable="d"
+        Title="Text Analyzer" Height="600" Width="900"
+        WindowStartupLocation="CenterScreen"
+        Background="#FF2D2D30">
+    <Window.Resources>
+        <Style TargetType="TextBox">
+            <Setter Property="Background" Value="#FF252526"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderBrush" Value="#FF555555"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="5"/>
+            <Setter Property="VerticalScrollBarVisibility" Value="Auto"/>
+            <Setter Property="AcceptsReturn" Value="True"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+        </Style>
+        <Style TargetType="TextBlock">
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+        <Style TargetType="Label">
+            <Setter Property="Foreground" Value="#FFAAAAAA"/>
+        </Style>
+        <Style TargetType="ListView">
+            <Setter Property="Background" Value="#FF252526"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="#FF555555"/>
+        </Style>
+    </Window.Resources>
+
+    <DockPanel>
+        <StatusBar DockPanel.Dock="Bottom" Background="#FF333337" Height="24">
+            <StatusBarItem HorizontalAlignment="Right">
+                <TextBlock Text="made by fleim" Foreground="#FFAAAAAA" Margin="0,0,10,0"/>
+            </StatusBarItem>
+        </StatusBar>
+
+        <Grid Margin="10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*"/>
+                <ColumnDefinition Width="1*"/>
+            </Grid.ColumnDefinitions>
+
+            <TextBox x:Name="InputTextBox" Grid.Column="0" Margin="0,0,10,0" FontSize="14"
+                     TextChanged="InputTextBox_TextChanged"
+                     GotFocus="InputTextBox_GotFocus"
+                     LostFocus="InputTextBox_LostFocus"
+                     VerticalContentAlignment="Top"/>
+
+            <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto">
+                <StackPanel Margin="10,0,0,0">
+                    <TextBlock Text="Анализ текста" FontSize="20" FontWeight="Bold" Margin="0,0,0,15"/>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <Label Grid.Row="0" Grid.Column="0" Content="Слов:" FontWeight="Bold"/>
+                        <TextBlock x:Name="WordsCountLabel" Grid.Row="0" Grid.Column="1" Text="0" />
+
+                        <Label Grid.Row="1" Grid.Column="0" Content="Символов:" FontWeight="Bold"/>
+                        <TextBlock x:Name="CharsCountLabel" Grid.Row="1" Grid.Column="1" Text="0" />
+
+                        <Label Grid.Row="2" Grid.Column="0" Content="Предложений:" FontWeight="Bold"/>
+                        <TextBlock x:Name="SentencesCountLabel" Grid.Row="2" Grid.Column="1" Text="0" />
+
+                        <Label Grid.Row="3" Grid.Column="0" Content="Абзацев:" FontWeight="Bold"/>
+                        <TextBlock x:Name="ParagraphsCountLabel" Grid.Row="3" Grid.Column="1" Text="0" />
+
+                        <Label Grid.Row="4" Grid.Column="0" Content="Время чтения:" FontWeight="Bold"/>
+                        <TextBlock x:Name="ReadingTimeLabel" Grid.Row="4" Grid.Column="1" Text="~ 0 сек" />
+                    </Grid>
+
+                    <TextBlock Text="Частота слов (Топ 10)" FontSize="16" FontWeight="Bold" Margin="0,20,0,10"/>
+                    <ListView x:Name="FrequencyListView" Height="200">
+                        <ListView.View>
+                            <GridView>
+                                <GridViewColumn Header="Слово" Width="120" DisplayMemberBinding="{Binding Key}"/>
+                                <GridViewColumn Header="Частота" Width="80" DisplayMemberBinding="{Binding Value}"/>
+                            </GridView>
+                        </ListView.View>
+                    </ListView>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+    </DockPanel>
+</Window>
